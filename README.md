@@ -1,182 +1,51 @@
-# Olist E-Commerce Data Analysis
+# Olist E-commerce Delivery & Customer Experience Analysis
 
-## 📊 Project Overview
+**Late deliveries averaged 2.27 out of 5 in customer reviews, compared with 4.29 for on-time or early deliveries.** I analyzed roughly 99,000 Brazilian marketplace orders to identify where fulfillment slows down and where operations teams could investigate delivery delays first.
 
-This project analyzes the Olist Brazilian E-Commerce Dataset to understand the key drivers of marketplace performance across customers, products, sellers, logistics operations, and customer satisfaction.
+[Open the fulfillment analysis](notebooks/05_customer_funnel_analysis.ipynb) · [Review the data quality checks](notebooks/01_Olist_Notebook_Portfolio_Final.ipynb)
 
-The analysis combines Python, SQL, customer segmentation, funnel analysis, customer lifetime value (CLV), market basket analysis, and revenue forecasting to generate business insights and management recommendations.
+## Business question
 
----
+Where should an e-commerce operations team focus to improve on-time delivery and customer experience?
 
-## 🎯 Business Problem
+## Key findings
 
-The objective of this project was to answer several important business questions:
+| Metric | Result | Operational implication |
+| --- | --- | --- |
+| Purchase-to-delivery conversion | **97.02%** (96,476 of 99,441 orders) | Approval-to-shipment had the lowest step conversion at 98.37%, making it a starting point for investigating funnel drop-off. |
+| Time from carrier handoff to delivery | **8.91 days on average** out of 12.15 days from purchase to delivery in the cleaned sample | The carrier-to-customer stage accounted for about 73% of measured fulfillment time. |
+| Late deliveries | **6.85%** (6,510 of 95,088 orders in the cleaned timing sample) | Track late-order count alongside late rate to identify where a change would affect the most customers. |
+| Average review score by delivery status | **2.27/5 late vs. 4.29/5 on-time or early** | Late delivery was associated with a 2.02-point review gap. The notebook averages review records, and an order can have multiple reviews. |
 
-- Which customers generate the highest business value?
-- Where are the operational bottlenecks in the fulfillment process?
-- What factors influence customer satisfaction?
-- Which products and regions drive marketplace growth?
-- How can customer retention and profitability be improved?
-- Can historical revenue trends be used to forecast future business performance?
+**Where to start:** Rio de Janeiro had **1,492 late orders out of 12,213 (12.22%)**. Alagoas had a higher late rate **(21.12%)** across a smaller sample, with **83 late orders out of 393**. Start with high-volume lanes in Rio de Janeiro to investigate the largest opportunity in this comparison. Review higher-rate, lower-volume states separately to understand where service is least reliable.
 
----
+## Data and method
 
-## 📌 Executive Summary
+- Used the [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), covering orders placed from 2016 through 2018.
+- Checked missing timestamps against order status and excluded records with missing or negative fulfillment durations from the timing analysis.
+- Measured funnel stages using purchase, approval, carrier handoff, and delivery timestamps. Compared actual and estimated delivery dates using the notebook's whole-day calculation.
+- Joined customer geography and reviews to the delivery sample. Counted each order once per translated product category in the category comparison.
+- Treated the review gap as an observational association. Product mix, seller performance, and geography may also affect ratings.
 
-The purpose of this project was to analyze Olist's e-commerce marketplace and identify opportunities to improve revenue growth, customer retention, operational efficiency, and customer satisfaction.
+## Explore the notebooks
 
-Throughout the analysis, I investigated customer purchasing behavior, seller performance, delivery operations, customer lifetime value, purchase funnels, market basket relationships, and future revenue trends.
+| Notebook | What it covers |
+| --- | --- |
+| [Fulfillment and delivery experience](notebooks/05_customer_funnel_analysis.ipynb) | Order funnel, stage timing, delivery reliability, review scores, and geographic differences |
+| [Data quality and exploratory analysis](notebooks/01_Olist_Notebook_Portfolio_Final.ipynb) | Missing timestamps, table grain, join validation, and seller and customer patterns |
+| [RFM segmentation](notebooks/02_Olist_RFM_Analysis.ipynb) | Customer groups based on recency, frequency, and monetary value |
+| [Market basket analysis](notebooks/03_olist_market_basket_analysis.ipynb) | Category-level product associations |
+| [Historical customer value](notebooks/04_olist_customer_lifetime_value.ipynb) | Observed customer payments and value concentration |
+| [Sales trends and forecasting](notebooks/06_Olist_sales%2Bforecasting.ipynb) | Monthly payment trends and an exploratory six-month Prophet projection built on 21 months of history |
 
-One of the strongest patterns observed was that revenue and customer value were highly concentrated among a relatively small group of customers. Customer segmentation analysis identified high-value customer groups that represent significant retention opportunities.
+## Run locally
 
-The funnel analysis revealed that delivery performance has a direct impact on customer satisfaction. While most orders were delivered on time, delayed deliveries resulted in significantly lower review scores, highlighting the importance of operational efficiency.
+Download the Olist CSVs and extract them into a `data/` folder beside `notebooks/`. From the repository root, install the dependencies and launch Jupyter from the notebook folder so the relative data paths resolve.
 
-Market Basket Analysis showed limited category-level cross-selling opportunities, suggesting that future recommendation systems should focus on product-level relationships and personalized recommendations.
-
-Revenue forecasting identified a strong long-term growth trend and projected continued business expansion over the forecast horizon.
-
-Overall, the analysis demonstrates that customer retention, delivery performance, and revenue concentration are among the most important drivers of marketplace success.
-
----
-
-## 🗂️ Dataset Description
-
-The dataset contains approximately 100,000 e-commerce orders placed between 2016 and 2018 across Brazil.
-
-### Main Tables
-
-- Customers
-- Orders
-- Order Items
-- Payments
-- Products
-- Reviews
-- Sellers
-- Geolocation
-
-Source: Olist Brazilian E-Commerce Public Dataset
-
----
-
-## 🛠️ Tools & Technologies
-
-- Python
-- SQL
-- Jupyter Notebook
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- Plotly
-- Prophet
-- Scikit-learn
-- Git & GitHub
-
----
-
-## 📁 Project Structure
-
-```text
-olist-ecommerce-analysis/
-│
-├── data/
-├── notebooks/
-│   ├── 01_data_cleaning_eda.ipynb
-│   ├── 02_sql_analysis.ipynb
-│   ├── 03_rfm_analysis.ipynb
-│   ├── 04_funnel_analysis.ipynb
-│   ├── 05_market_basket_analysis.ipynb
-│   ├── 06_customer_lifetime_value.ipynb
-│   └── 07_sales_forecasting.ipynb
-│
-├── images/
-├── README.md
-└── requirements.txt
+```bash
+python -m pip install -r requirements.txt prophet
+cd notebooks
+jupyter notebook
 ```
 
----
-
-## 🔍 Analysis Performed
-
-### 1. Exploratory Data Analysis (EDA)
-- Revenue analysis
-- Sales trends
-- Product performance
-- Regional demand analysis
-- Customer behavior exploration
-
-### 2. RFM Customer Segmentation
-- Recency, Frequency, Monetary analysis
-- Customer segmentation
-- High-value customer identification
-
-### 3. Funnel Analysis
-- Purchase-to-delivery conversion analysis
-- Delivery bottleneck identification
-- Customer satisfaction impact assessment
-
-### 4. Market Basket Analysis
-- Association rule mining
-- Product affinity analysis
-- Cross-selling opportunity evaluation
-
-### 5. Customer Lifetime Value (CLV)
-- Historical CLV calculation
-- Customer value segmentation
-- Revenue concentration analysis
-
-### 6. Revenue Forecasting
-- Historical revenue validation
-- Trend analysis
-- Growth analysis
-- Prophet forecasting model
-- Future revenue projections
-
----
-
-## 💡 Business Findings
-
-### Customer Value
-Customer spending was highly concentrated among a relatively small segment of customers, creating opportunities for targeted retention and loyalty initiatives.
-
-### Operations
-Delivery represented the largest portion of the fulfillment process and had the strongest influence on customer satisfaction outcomes.
-
-### Customer Experience
-Customers experiencing delivery delays reported significantly lower review scores, demonstrating a direct relationship between operational performance and customer experience.
-
-### Revenue Growth
-Historical revenue trends indicated strong marketplace growth and supported positive future revenue projections.
-
-### Cross-Selling
-Category-level purchasing behavior showed limited association strength, suggesting that personalized recommendations may provide greater business value than broad category-level promotions.
-
----
-
-## 📈 Management Recommendations
-
-1. Prioritize retention strategies for high-value customers.
-2. Improve logistics performance in regions with higher delivery delays.
-3. Monitor delivery performance as a key customer satisfaction KPI.
-4. Personalize marketing campaigns using customer segmentation insights.
-5. Develop product-level recommendation strategies rather than broad category promotions.
-6. Use forecasting outputs to support budgeting, staffing, and operational planning.
-7. Continuously monitor actual performance against forecasted revenue trends.
-
----
-
-## 🔮 Future Enhancements
-
-- Build an interactive Power BI dashboard
-- Develop predictive CLV models
-- Automate forecasting updates
-- Deploy dashboards with Streamlit
-- Automate ETL pipelines
-
----
-
-## 👤 Author
-
-**Abdulmajeed Abdulraheem**
-
-Data Analyst | Business Consultant | Python | SQL
+**Abdulmajeed Abdulraheem** · Python, pandas, Jupyter, Matplotlib
