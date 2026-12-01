@@ -15,9 +15,25 @@ Where should an e-commerce operations team focus to improve on-time delivery and
 | Purchase-to-delivery conversion | **97.02%** (96,476 of 99,441 orders) | Approval-to-shipment had the lowest step conversion at 98.37%, making it a starting point for investigating funnel drop-off. |
 | Time from carrier handoff to delivery | **8.91 days on average** out of 12.15 days from purchase to delivery in the cleaned sample | The carrier-to-customer stage accounted for about 73% of measured fulfillment time. |
 | Late deliveries | **6.85%** (6,510 of 95,088 orders in the cleaned timing sample) | Track late-order count alongside late rate to identify where a change would affect the most customers. |
-| Average review score by delivery status | **2.27/5 late vs. 4.29/5 on-time or early** | Late delivery was associated with a 2.02-point review gap. The notebook averages review records, and an order can have multiple reviews. |
+| Average review score by delivery status | **2.27/5 late vs. 4.29/5 on-time or early** | Late delivery was associated with a 2.02-point review gap. The gap held after averaging repeated reviews within each order. |
 
 **Where to start:** Rio de Janeiro had **1,492 late orders out of 12,213 (12.22%)**. Alagoas had a higher late rate **(21.12%)** across a smaller sample, with **83 late orders out of 393**. Start with high-volume lanes in Rio de Janeiro to investigate the largest opportunity in this comparison. Review higher-rate, lower-volume states separately to understand where service is least reliable.
+
+## Charts and verification
+
+**Fulfillment timing.** Carrier handoff to delivery averaged **8.91 whole days**, the longest measured stage.
+
+![Average time by fulfillment stage](charts/fulfillment-timing.svg)
+
+**Review scores.** Giving each reviewed order one score yielded **2.27/5 across 6,357 late orders** and **4.29/5 across 88,092 on-time or early orders**. The **2.02-point gap** is an observed association.
+
+![Average review score per order by delivery status](charts/delivery-review-scores.svg)
+
+**Regional priorities.** Rio de Janeiro had **1,492 late orders**, compared with **83 in Alagoas**, despite Alagoas having the higher late rate. Use volume and rate together to prioritize investigation.
+
+![Top five states by number of late orders](charts/late-orders-by-state.svg)
+
+The [commented verification script](analysis/verify_delivery.py) checks order uniqueness, applies the notebook’s whole-day timing rules, and validates joins before generating these charts. With the dependencies and CSVs under `data/`, run `python analysis/verify_delivery.py` from the repository root.
 
 ## Data and method
 
