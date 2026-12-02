@@ -35,6 +35,16 @@ Where should an e-commerce operations team focus to improve on-time delivery and
 
 The [commented verification script](analysis/verify_delivery.py) checks order uniqueness, applies the notebook’s whole-day timing rules, and validates joins before generating these charts. With the dependencies and CSVs under `data/`, run `python analysis/verify_delivery.py` from the repository root.
 
+## Customer segmentation
+
+**97.0% of customers bought once.** Of the 93,357 customers with a delivered, paid order, 2,801 bought at least twice. Repeat buyers made up 3.0% of customers and accounted for 5.6% of recorded payments.
+
+![Olist customer segments showing customer share and payment share](charts/customer-segmentation.svg)
+
+I summed payment records by order, joined orders to the stable customer ID, and counted distinct delivered orders per customer. I excluded one delivered order with no payment record. I split customers by actual order count and used the median recency of 219 days to distinguish recent buyers from older buyers. Payment share shows the value represented by each group. The [original RFM notebook](notebooks/02_Olist_RFM_Analysis.ipynb) explores a separate quintile-based method.
+
+**Action to test.** Start with a second-purchase campaign for recent one-time buyers. Measure repeat purchases against a holdout group before expanding it.
+
 ## Data and method
 
 - Used the [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), covering orders placed from 2016 through 2018.
