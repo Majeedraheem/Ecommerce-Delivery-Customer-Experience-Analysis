@@ -1,6 +1,6 @@
 # Olist E-commerce Analytics | Customers, Fulfillment, and Growth
 
-I built a six-part analytics project using 99,441 orders from Olist, a Brazilian online marketplace. I joined orders, customers, payments, products, sellers, and reviews in Python. I checked missing values and join grain, segmented customers, measured historical customer lifetime value, tested product associations, tracked orders from purchase to delivery, and built a monthly sales forecast. The analysis supports decisions about retention, fulfillment, merchandising, and capacity planning.
+I built a six-part analytics project using **99,441 orders from Olist**, a Brazilian online marketplace. I joined orders, customers, payments, products, sellers, and reviews in Python. I checked missing values and join grain, segmented customers, measured historical customer lifetime value, tested product associations, tracked orders from purchase to delivery, and built a monthly sales forecast. The analysis supports decisions about retention, fulfillment, merchandising, and capacity planning.
 
 ## Six analyses at a glance
 
@@ -17,7 +17,7 @@ I built a six-part analytics project using 99,441 orders from Olist, a Brazilian
 
 ### Customer segmentation
 
-**97.0% bought once.** Of 93,357 customers with a delivered, paid order, 2,801 bought at least twice. These repeat buyers represented 3.0% of customers and 5.6% of recorded payments.
+**97.0% bought once.** Of **93,357 customers** with a delivered, paid order, **2,801 bought at least twice**. These repeat buyers represented **3.0% of customers** and **5.6% of recorded payments**.
 
 ![Customer and payment shares for four Olist customer segments](charts/customer-segmentation.svg)
 
